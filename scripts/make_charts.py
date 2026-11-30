@@ -19,10 +19,11 @@ vals = [pol.loc[k, "visits_per_1000"] - base for k in keys]
 gain = pd.read_csv(RES / "is_the_difference_real.csv").iloc[0]
 fig, ax = b.chart(height=4.0, label_in=1.75)
 b.hbar(ax, ["Women's email", "Men's email", "Model picks"], vals, {1}, lambda v: f"+{v:.0f}", HL,
-       sublabels=["sent to everyone", "sent to everyone", "best email for each person"])
+       sublabels=["sent to everyone", "sent to everyone", "best email for each person"], room=0.45)
 b.titles(fig, "Sending one email to everyone gets almost all the lift",
          f"Extra site visits per 1,000 customers, against no email. The model's extra {gain.estimate:.0f} could be noise")
 b.credit(fig, SRC)
+b.note_after(ax, f"+{vals[1]:.0f}", "one email, no model needed")
 b.save(fig, OUT / "01_one_email_does_the_work.png")
 
 # Chart 2: what a targeting model adds over the best choice without one

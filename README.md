@@ -12,11 +12,17 @@ Marketing teams are often told to personalise: use a model to send each customer
 - **The women's email never clearly wins,** even with customers who had only bought women's items before
 - **Targeting only pays when contacting people is expensive.** Below about $0.77 per contact, email everyone. Above that, a model helps you pick the small group still worth contacting, which matters for direct mail or discounts, not email
 
-![Sending everyone one email gets almost all the extra visits](charts/01_one_email_does_the_work.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/01_one_email_does_the_work_dark.png">
+  <img alt="Sending everyone one email gets almost all the extra visits" src="charts/01_one_email_does_the_work.png">
+</picture>
 
 **How to read it:** each bar is extra website visits per 1,000 customers, compared with sending nothing. The orange bar is everyone getting the men's email (+76). Letting a model pick each person's email adds only a few more (+83).
 
-![When targeting pays](charts/02_when_targeting_pays.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/02_when_targeting_pays_dark.png">
+  <img alt="When targeting pays" src="charts/02_when_targeting_pays.png">
+</picture>
 
 ## What I'd do
 
