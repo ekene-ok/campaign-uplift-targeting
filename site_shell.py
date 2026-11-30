@@ -9,7 +9,7 @@ LINKEDIN = "https://linkedin.com/in/cnokafor"
 
 # slug: (question, live app, colour)
 APPS = {
-    "health-ad-compliance-checker": ("Will this health ad pass?", "https://ekene-health-ad-check.streamlit.app/", "#7048b6"),
+    "health-ad-compliance-checker": ("Will this health ad pass?", "https://health-ad-compliance-checker.streamlit.app/", "#7048b6"),
     "customer-roi-model": ("What is the software worth to this customer?", "https://ekene-customer-roi.streamlit.app/", "#2f6f4f"),
     "market-entry-investment-case": ("Should a delivery app launch in Atlantic Canada?", "https://ekene-market-entry.streamlit.app/", "#c94f86"),
     "campaign-uplift-targeting": ("Is personalised targeting worth it?", "https://ekene-uplift-targeting.streamlit.app/", "#e0612e"),
@@ -39,7 +39,7 @@ def css(ink: str, muted: str, rule: str) -> str:
 
 def masthead() -> str:
     return (f"<div class='mast'><a href='{GITHUB}'>Ekene Okafor</a>"
-            f"<span>Revenue growth and strategy projects</span></div>")
+            f"<span>Revenue Growth &amp; Strategy Projects</span></div>")
 
 
 def footer(slug: str, repo_link_text: str, note: str = "") -> str:
