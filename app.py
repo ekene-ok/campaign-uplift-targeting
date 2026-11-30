@@ -10,6 +10,8 @@ import pandas as pd
 import altair as alt
 import streamlit as st
 
+import site_shell
+
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 import brand_style as b
 
@@ -38,8 +40,8 @@ p, li {{ color: {INK}; font-size: 1.02rem; line-height: 1.55; }}
 .fig .n {{ font-size: 1.7rem; font-weight: 600; color: {INK}; font-variant-numeric: tabular-nums; }}
 .fig .l {{ color: {MUTED}; font-size: 0.9rem; max-width: 22ch; line-height: 1.35; }}
 .note {{ color: {MUTED}; font-size: 0.9rem; }}
-.foot {{ border-top: 1px solid {RULE}; margin-top: 3rem; padding-top: 1rem; color: {MUTED}; font-size: 0.92rem; }}
-.foot a, .sub a {{ color: {INK}; }}
+.sub a {{ color: {INK}; }}
+{site_shell.css(INK, MUTED, RULE)}
 </style>""", unsafe_allow_html=True)
 
 
@@ -75,6 +77,7 @@ def outcome(cost, value):
     return max(everyone, 0.0), everyone, tgt * value, share
 
 
+st.markdown(site_shell.masthead(), unsafe_allow_html=True)
 st.title("Is personalised targeting worth it?")
 st.markdown("<p class='sub'>Pick your channel and see whether to contact everyone, target a smaller group, or skip "
             "the campaign. Based on a real email test with 64,000 customers.</p>", unsafe_allow_html=True)
@@ -193,6 +196,5 @@ with st.expander("How each approach performed on customers the model never saw")
                 "includes zero, the model is not a clear improvement. Only about 1% of customers buy, so sales "
                 "differences between approaches are too small to read reliably.</p>", unsafe_allow_html=True)
 
-st.markdown("""<div class='foot'>Made by Ekene Okafor. Read the <a href="https://github.com/ekene-ok/campaign-uplift-targeting">full analysis and code on GitHub</a>,
-or <a href="https://linkedin.com/in/cnokafor">connect on LinkedIn</a>.<br>
-Data: Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008).</div>""", unsafe_allow_html=True)
+st.markdown(site_shell.footer("campaign-uplift-targeting", "full analysis and code on GitHub",
+                               "Data: Kevin Hillstrom, MineThatData E-Mail Analytics and Data Mining Challenge (2008)."), unsafe_allow_html=True)
