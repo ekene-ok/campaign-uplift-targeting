@@ -10,7 +10,7 @@ LINKEDIN = "https://linkedin.com/in/cnokafor"
 # slug: (question, live app, colour)
 APPS = {
     "health-ad-compliance-checker": ("Will this health ad pass?", "https://health-ad-compliance-checker.streamlit.app/", "#7048b6"),
-    "customer-roi-model": ("What is the software worth to this customer?", "https://ekene-customer-roi.streamlit.app/", "#2f6f4f"),
+    "customer-roi-model": ("What is the software worth to this customer?", "https://ekene-customer-roi.streamlit.app/", "#087349"),
     "market-entry-investment-case": ("Should a delivery app launch in Atlantic Canada?", "https://ekene-market-entry.streamlit.app/", "#c94f86"),
     "campaign-uplift-targeting": ("Is personalised targeting worth it?", "https://ekene-uplift-targeting.streamlit.app/", "#e0612e"),
 }
