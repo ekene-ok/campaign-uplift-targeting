@@ -19,6 +19,8 @@ APPS = {
 def css(ink: str, muted: str, rule: str) -> str:
     """Styles for the masthead and footer. Drop inside the app's own <style> block."""
     return f"""
+.stMarkdown p, .sub, .note, .why, .fix, .letter {{ text-wrap: pretty; }}
+.note, .why, .letter, .stMarkdown p {{ max-width: 60ch; }}
 .mast {{ display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
         padding-bottom: 0.7rem; margin-bottom: 1.6rem; border-bottom: 1px solid {rule}; font-size: 0.92rem; }}
 .mast a {{ color: {ink}; font-weight: 600; text-decoration: none; }}
