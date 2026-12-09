@@ -11,6 +11,7 @@ Marketing teams are often told to personalise: use a model to send each customer
 - **One email does almost all the work.** Sending everyone the men's email brought 76 extra website visits per 1,000 customers. Letting a model choose the email for each person added only about 6 more, too few to be sure it's real
 - **The women's email never clearly wins,** even with customers who had only bought women's items before
 - **Targeting only pays when contacting people is expensive.** Below about $0.77 per contact, email everyone. Above that, a model helps you pick the small group still worth contacting, which matters for direct mail or discounts, not email
+- **A discount would mostly reward recent buyers for orders they'd have placed anyway.** For people who bought in the last 6 months, 54% of orders after the email would have come without it. For people who last bought 7 to 12 months ago, it was 30%. So 20% off would cost about $50 per extra order for recent buyers, against $32 for lapsed ones
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/01_one_email_does_the_work_dark.png">
@@ -24,11 +25,19 @@ Marketing teams are often told to personalise: use a model to send each customer
   <img alt="When targeting pays" src="charts/02_when_targeting_pays.png">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/03_discount_waste_by_recency_dark.png">
+  <img alt="Over half of recent buyers' orders would have happened without the email" src="charts/03_discount_waste_by_recency.png">
+</picture>
+
+**How to read it:** each bar is the share of orders that came after the email but would have happened anyway. The shorter the bar, the more a discount actually buys.
+
 ## What I'd do
 
 1. Send one strong email to everyone; skip the second version and the model
 2. Save targeting models for channels where each contact costs real money
-3. Judge the campaign on visits, which are measurable, rather than spend, which is too rare to read reliably here
+3. If the offer carries a discount, send it to lapsed customers first, and keep recent buyers on full price
+4. Judge the campaign on visits, which are measurable, rather than spend, which is too rare to read reliably here
 
 ## Words used here
 
@@ -120,6 +129,23 @@ Full segment results, including area, channel and new vs existing customers, are
 
 Visits are the reliable signal here. Spend is so sparse (about 1% of customers buy) that the spend intervals overlap heavily, so spend differences between policies are directional rather than proven.
 
+### If the email carried a discount
+
+A discount is paid on every order from the people who get it, including orders they would have placed anyway. The test shows how many orders the men's email caused in each group, against the no-email group, so it shows how much of a discount would go to orders that were coming regardless ([`scripts/promo_payback.py`](scripts/promo_payback.py)).
+
+| Last purchase | Customers | Extra orders per 1,000 | Share of orders the email caused (95% CI) | Cost per extra order at 20% off (95% CI) | Break-even discount at 40% margin |
+|---|---|---|---|---|---|
+| All customers | 42,613 | 6.8 | 54% (44% to 63%) | $42 ($35 to $53) | 22% |
+| Recent: 1 to 6 months | 24,346 | 6.5 | 46% (31% to 59%) | $50 ($38 to $77) | 21% |
+| Lapsed: 7 to 12 months | 18,267 | 7.3 | 70% (55% to 81%) | $32 ($25 to $43) | 23% |
+
+The gap between lapsed and recent customers in the share of orders caused is 24 points (95% interval 5 to 42), so it is unlikely to be noise. Results for each three-month band are in [`results/promo_payback.csv`](results/promo_payback.csv).
+
+Three limits, stated plainly:
+- **The email's effect is taken as observed.** A real discount would likely lift response further, so the costs above are an upper bound; the comparison between groups is the useful part
+- **The break-even discount** is the largest discount the extra spend could pay for at a 40% margin, ignoring the cost of sending. It sits around 20% for every group, so a 20% offer is close to break-even even before any waste
+- **Pull-forward can't be measured here.** The test tracked two weeks, so it can't show whether some extra orders were only moved earlier. To measure it, keep the no-offer group for four to eight weeks after the campaign and compare total orders over the whole period, not just during the offer
+
 ## How it works
 
 1. **Measure the test (SQL and bootstrap).** Results per group, a balance check, and uplift by segment as treated minus control within each segment ([`sql/`](sql))
@@ -137,6 +163,7 @@ sql/
   02_segment_uplift.sql       uplift by purchase history, area, channel and tenure
 scripts/
   run_all.py                  SQL, bootstrap confidence intervals, uplift model, policy evaluation
+  promo_payback.py            if the email carried a discount: share of orders caused and cost per extra order
   make_charts.py              README charts
   brand_style.py              shared chart style
 results/
@@ -145,6 +172,7 @@ results/
   policy_comparison.csv       held-out results for each targeting policy
   is_the_difference_real.csv  bootstrap tests: model vs simple rule, men's vs women's email
   breakeven_curve.csv         net value of targeting vs contacting everyone, by cost per contact
+  promo_payback.csv           discount waste and cost per extra order by months since last purchase
   ...                         plus topline, segment and balance results
 charts/                       README charts
 ```
@@ -157,6 +185,7 @@ charts/                       README charts
 ```bash
 pip install duckdb pandas scikit-learn matplotlib
 python scripts/run_all.py
+python scripts/promo_payback.py
 python scripts/make_charts.py
 ```
 
