@@ -1,0 +1,8 @@
+months_since_last_purchase,customers,incremental_orders_per_1000,incremental_orders_per_1000_low,incremental_orders_per_1000_high,share_of_orders_caused,share_of_orders_caused_low,share_of_orders_caused_high,discount_cost_per_extra_order,discount_cost_per_extra_order_low,discount_cost_per_extra_order_high,breakeven_discount,breakeven_discount_low,breakeven_discount_high
+All customers,42613,6.805,5.0685,8.6354,0.543,0.4417,0.6292,41.8109,34.5016,53.1434,0.2165,0.1592,0.2624
+Recent: 1 to 6 months,24346,6.4629,3.8349,9.0186,0.4589,0.3087,0.5855,49.9036,37.6925,77.2152,0.2071,0.1309,0.2675
+Lapsed: 7 to 12 months,18267,7.2885,4.8873,9.5837,0.6958,0.5463,0.8078,32.1303,24.9426,42.8145,0.2343,0.1199,0.3088
+1 to 3 months,14907,7.3264,3.9708,10.9469,0.4485,0.2766,0.5939,54.3556,38.3551,90.2881,0.2105,0.1224,0.2766
+4 to 6 months,9439,5.0305,1.5982,8.4505,0.4797,0.1791,0.6843,40.059,25.2491,104.2001,0.1939,0.0069,0.2964
+7 to 9 months,9387,7.9005,4.7028,11.309,0.6988,0.5122,0.8391,29.8975,22.2495,42.6844,0.2049,0.0275,0.3186
+10 to 12 months,8880,6.6521,3.4987,10.0027,0.6926,0.4661,0.8465,34.8858,23.1924,58.8946,0.2662,0.1324,0.3491
