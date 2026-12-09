@@ -55,3 +55,16 @@ b.titles(fig, "Picking who to contact adds little, whatever a contact costs",
 b.credit(fig, SRC)
 b.save(fig, OUT / "02_when_targeting_pays.png")
 print("charts saved")
+
+# Chart 3: a discount sent to recent buyers mostly pays for orders that were coming anyway
+pp = pd.read_csv(RES / "promo_payback.csv").set_index("months_since_last_purchase")
+rows = ["Recent: 1 to 6 months", "Lapsed: 7 to 12 months"]
+anyway = [1 - pp.loc[r, "share_of_orders_caused"] for r in rows]
+cost = [pp.loc[r, "discount_cost_per_extra_order"] for r in rows]
+fig, ax = b.chart(height=3.4, label_in=2.0)
+b.hbar(ax, ["Bought in last 6 months", "Last bought 7 to 12 months ago"], anyway, {0}, lambda v: f"{v:.0%}", HL,
+       sublabels=[f"20% off costs ${c:.0f} per extra order" for c in cost], xmax=1.0, room=0.1)
+b.titles(fig, f"Over half of recent buyers' orders would have happened without the email",
+         "Share of orders after the men's email that would have come anyway, against the no-email group")
+b.credit(fig, "Kevin Hillstrom MineThatData email test, men's email and no-email groups, 42,613 customers")
+b.save(fig, OUT / "03_discount_waste_by_recency.png")
