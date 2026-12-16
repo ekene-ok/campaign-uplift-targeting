@@ -1,0 +1,6 @@
+fifth,customers,visit_rate_email,visit_rate_no_email,extra_visits_per_100,extra_low,extra_high,share_would_visit_anyway,report_overstates_by
+Least likely,8523,0.0949,0.0365,5.8,4.9,6.9,0.385,1.6
+Second,8522,0.1489,0.0742,7.5,6.2,8.9,0.498,2.0
+Middle,8523,0.1849,0.1074,7.7,6.2,9.2,0.581,2.4
+Fourth,8522,0.212,0.1307,8.1,6.6,9.7,0.616,2.6
+Most likely,8523,0.2721,0.1829,8.9,7.2,10.6,0.672,3.0
