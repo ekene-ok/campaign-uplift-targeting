@@ -68,3 +68,13 @@ b.titles(fig, f"Over half of recent buyers' orders would have happened without t
          "Share of orders after the men's email that would have come anyway, against the no-email group")
 b.credit(fig, "Kevin Hillstrom MineThatData email test, men's email and no-email groups, 42,613 customers")
 b.save(fig, OUT / "03_discount_waste_by_recency.png")
+
+# Chart 4: the customers most likely to act are the ones a contact gets the most unearned credit for
+w = pd.read_csv(RES / "who_would_buy_anyway.csv").iloc[::-1].reset_index(drop=True)
+fig, ax = b.chart(height=4.2, label_in=2.4)
+b.hbar(ax, list(w.fifth), list(w.share_would_visit_anyway), {0}, lambda v: f"{v:.0%}", HL, xmax=1.0, room=0.1,
+       sublabels=[f"{r.extra_visits_per_100:.1f} extra visits per 100 emailed" for r in w.itertuples()])
+b.titles(fig, "For customers most likely to visit, two-thirds of visits would have come anyway",
+         "Share of visits after the men's email that would have happened without it, by likelihood to visit")
+b.credit(fig, "Kevin Hillstrom MineThatData email test, men's email and no-email groups, 42,613 customers")
+b.save(fig, OUT / "04_who_would_buy_anyway.png")
