@@ -12,6 +12,7 @@ Marketing teams are often told to personalise: use a model to send each customer
 - **The women's email never clearly wins,** even with customers who had only bought women's items before
 - **Targeting only pays when contacting people is expensive.** Below about $0.77 per contact, email everyone. Above that, a model helps you pick the small group still worth contacting, which matters for direct mail or discounts, not email
 - **A discount would mostly reward recent buyers for orders they'd have placed anyway.** For people who bought in the last 6 months, 54% of orders after the email would have come without it. For people who last bought 7 to 12 months ago, it was 30%. So 20% off would cost about $50 per extra order for recent buyers, against $32 for lapsed ones
+- **The customers most likely to act get the most credit for sales that were coming anyway.** Among the fifth of customers most likely to visit, 67% of visits after the email would have happened without it, against 38% for the least likely. A report that counts every visit from contacted customers would overstate the email's effect three times for the most likely group. The same trap applies when account managers call the accounts most likely to buy
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="charts/01_one_email_does_the_work_dark.png">
@@ -32,12 +33,20 @@ Marketing teams are often told to personalise: use a model to send each customer
 
 **How to read it:** each bar is the share of orders that came after the email but would have happened anyway. The shorter the bar, the more a discount actually buys.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="charts/04_who_would_buy_anyway_dark.png">
+  <img alt="For the customers most likely to visit, two-thirds of visits would have come without the email" src="charts/04_who_would_buy_anyway.png">
+</picture>
+
+**How to read it:** customers are split into five equal groups by how likely they were to visit with no email. Each bar is the share of their visits after the email that would have happened anyway. The line under each group is what the email actually added.
+
 ## What I'd do
 
 1. Send one strong email to everyone; skip the second version and the model
 2. Save targeting models for channels where each contact costs real money
 3. If the offer carries a discount, send it to lapsed customers first, and keep recent buyers on full price
 4. Judge the campaign on visits, which are measurable, rather than spend, which is too rare to read reliably here
+5. Judge any outreach, from emails to account manager calls, against a group left uncontacted, not on results from the people contacted
 
 ## Words used here
 
@@ -146,6 +155,20 @@ Three limits, stated plainly:
 - **The break-even discount** is the largest discount the extra spend could pay for at a 40% margin, ignoring the cost of sending. It sits around 20% for every group, so a 20% offer is close to break-even even before any waste
 - **Pull-forward can't be measured here.** The test tracked two weeks, so it can't show whether some extra orders were only moved earlier. To measure it, keep the no-offer group for four to eight weeks after the campaign and compare total orders over the whole period, not just during the offer
 
+## Who would have come anyway
+
+Sales teams often send their effort to the customers most likely to buy. [`scripts/who_would_buy_anyway.py`](scripts/who_would_buy_anyway.py) checks what that effort causes. A logistic regression trained only on the no-email group predicts each customer's chance of visiting with no email (5-fold cross-fitting, so no customer is scored by a model that saw them). Customers in the men's email and no-email groups are split into five equal groups by that chance:
+
+| Likelihood to visit | Visit rate, men's email | Visit rate, no email | Extra visits per 100 (95% interval) | Would have visited anyway | Contacted-only report overstates by |
+|---|---|---|---|---|---|
+| Least likely | 9.5% | 3.7% | 5.8 (4.9 to 6.9) | 38% | 1.6x |
+| Second | 14.9% | 7.4% | 7.5 (6.2 to 8.9) | 50% | 2.0x |
+| Middle | 18.5% | 10.7% | 7.7 (6.2 to 9.2) | 58% | 2.4x |
+| Fourth | 21.2% | 13.1% | 8.1 (6.6 to 9.7) | 62% | 2.6x |
+| Most likely | 27.2% | 18.3% | 8.9 (7.2 to 10.6) | 67% | 3.0x |
+
+Two things are true at once. The most likely group still gains a little more from the email (8.9 extra visits per 100 against 5.8), so ranking by likelihood isn't wrong for a cheap email. But most of what follows the email in that group would have happened anyway, so any credit, commission or discount tied to results from contacted customers goes mostly to activity that was coming regardless. For a costly contact such as an account manager's call, rank by what the contact adds, and measure against a group left uncontacted.
+
 ## How it works
 
 1. **Measure the test (SQL and bootstrap).** Results per group, a balance check, and uplift by segment as treated minus control within each segment ([`sql/`](sql))
@@ -164,6 +187,7 @@ sql/
 scripts/
   run_all.py                  SQL, bootstrap confidence intervals, uplift model, policy evaluation
   promo_payback.py            if the email carried a discount: share of orders caused and cost per extra order
+  who_would_buy_anyway.py     how much activity after the email would have happened anyway, by likelihood to visit
   make_charts.py              README charts
   brand_style.py              shared chart style
 results/
@@ -173,6 +197,7 @@ results/
   is_the_difference_real.csv  bootstrap tests: model vs simple rule, men's vs women's email
   breakeven_curve.csv         net value of targeting vs contacting everyone, by cost per contact
   promo_payback.csv           discount waste and cost per extra order by months since last purchase
+  who_would_buy_anyway.csv    visits caused and visits that would have come anyway, by likelihood to visit
   ...                         plus topline, segment and balance results
 charts/                       README charts
 ```
@@ -186,6 +211,7 @@ charts/                       README charts
 pip install duckdb pandas scikit-learn matplotlib
 python scripts/run_all.py
 python scripts/promo_payback.py
+python scripts/who_would_buy_anyway.py
 python scripts/make_charts.py
 ```
 
